@@ -1,32 +1,35 @@
 <script setup lang="ts">
-import { WARNA } from '../logika/tinta'
+import { WARNA, panah } from '../logika/tinta'
 const ISI = [
-  { x: 110, j: 'Uji dengan hak akses yang sama', t: 'Migrasi kami lancar di akun pemilik, lalu gagal di akun aplikasi.' },
-  { x: 710, j: 'Hubungkan lewat ID, bukan nama', t: 'Beda ejaan membuat profil ganda. Merapikannya butuh empat migrasi.' },
-  { x: 1310, j: 'Target harus punya cara ukur', t: 'Cakupan uji baru kami ukur di hari terakhir: 6,1% dari target 70%.' },
+  { x: 110, j: 'Tiap API punya bahasa sendiri', t: 'Cara menulis jamnya saja beda. Kami samakan dulu, baru datanya nyambung.' },
+  { x: 710, j: 'Alurnya harus masuk akal', t: 'Jadwal, absensi, tugas, nilai, lalu sertifikat. Urutannya sama dengan yang dijalani praktikan.' },
+  { x: 1310, j: 'Yang penting praktikan nyaman', t: 'Kumpul tugas tanpa pindah aplikasi. Kalau API lain mati, halamannya tetap terbuka.' },
 ]
+// Delapan aplikasi di luar portal: baris kiri dan kanan mengikuti urutan pengucapan di naskah.
+const APLIKASI = [['jadwal', 'Jadwal Praktikum'], ['tugas', 'Tugas Praktikum'], ['cbt', 'CBT'], ['me', 'me.'], ['modul', 'Modul Praktikum'], ['hiring', 'Recruitment Asisten Lab'], ['astraea', 'Astraea'], ['kritik', 'kritik.']]
+const ALUR = [{ g: 'kalender', x: 768, y: 330, s: .8 }, { g: 'pindai', x: 954, y: 330, s: .8 }, { g: 'dokumen', x: 1140, y: 330, s: .8 }, { g: 'nilai', x: 1052, y: 500, s: .8 }, { g: 'sertifikat', x: 846, y: 500, s: .74 }]
 </script>
 
 <template>
   <Lembar v-slot="{ k }">
-    <h2>Tiga hal yang kami pelajari.</h2>
+    <h2>Pelajaran dari menyatukan 8 aplikasi.</h2>
+    <div class="apl"><span v-for="([f, n], i) in APLIKASI" :key="f" :style="{ animationDelay: `${.2 + i * .07}s` }"><img :src="`/logo/${f}.png`" :alt="n"></span></div>
     <svg class="kanvas" viewBox="0 0 1920 1080">
-      <Gambar nama="kunci" :x="376" :y="424" :s="1.5" didih :tunda=".2" :r="-10" /><Gambar nama="gembok" :x="184" :y="420" :s="1.35" didih :tunda=".45" />
-      <Gambar nama="label" :x="826" :y="372" :s="1.42" didih :di="1" :r="-5" /><Gambar nama="label" :x="944" :y="470" :s="1.42" didih :di="1" :tunda=".2" :r="4" />
-      <Gambar nama="penggaris" :x="1494" :y="430" :s="1.7" didih :di="2" :r="-8" />
-      <Gores :d="['M1336 404 L1346 474', 'M1330 344 C1326 362 1328 376 1334 394', 'M1322 380 L1335 396 L1344 377']" :w="6" :warna="WARNA.merah" :di="2" :tunda=".6" />
-      <Gores :d="['M1566 372 L1576 440', 'M1574 306 C1568 324 1566 340 1568 360', 'M1556 346 L1568 362 L1580 345']" :w="6" :warna="WARNA.hijau" :di="2" :tunda=".9" />
+      <Gambar v-for="(a, i) in ALUR" :key="a.g" :nama="a.g" :x="a.x" :y="a.y" :s="a.s" didih :di="1" :tunda="i * .22" :lama=".4" />
+      <Gores :d="panah([828, 330], [892, 330], -8, 3, 16)" :w="5" :warna="WARNA.biru" :di="1" :tunda=".25" /><Gores :d="panah([1014, 330], [1078, 330], -8, 4, 16)" :w="5" :warna="WARNA.biru" :di="1" :tunda=".47" />
+      <Gores :d="panah([1132, 398], [1104, 446], -10, 5, 16)" :w="5" :warna="WARNA.biru" :di="1" :tunda=".69" /><Gores :d="panah([990, 500], [926, 500], -8, 6, 16)" :w="5" :warna="WARNA.biru" :di="1" :tunda=".91" />
     </svg>
-    <p class="tag" :class="{ ada: k >= 1 }" style="left:736px;top:372px;rotate:-5deg">M. Rizky</p><p class="tag" :class="{ ada: k >= 1 }" style="left:852px;top:472px;rotate:4deg">Muh. Rizki</p>
-    <p class="tag" :class="{ ada: k >= 2 }" style="left:1238px;top:292px;color:var(--merah)">6,1%</p><p class="tag" :class="{ ada: k >= 2 }" style="left:1484px;top:254px;color:var(--hijau-tua)">70%</p>
     <div v-for="(q, i) in ISI" :key="q.j" class="kolom" :class="{ ada: k >= i }" :style="{ left: `${q.x}px` }"><h3>{{ q.j }}</h3><p>{{ q.t }}</p></div>
   </Lembar>
 </template>
 
 <style scoped>
 h2 { position: absolute; left: 110px; top: 80px; font-size: 76px; }
-.kolom { position: absolute; top: 606px; width: 500px; opacity: 0; } .kolom.ada { opacity: 1; transition: opacity 280ms ease 120ms; }
+.apl { position: absolute; left: 110px; top: 256px; width: 480px; height: 304px; display: grid; grid-template: repeat(4, 1fr) / 1fr 1fr; grid-auto-flow: column; column-gap: 34px; }
+.apl span { display: flex; align-items: center; } .apl img { max-width: 216px; max-height: 54px; }
+.aktif .apl span { animation: ada 260ms ease both; }
+.kolom { position: absolute; top: 624px; width: 500px; opacity: 0; } .kolom.ada { opacity: 1; transition: opacity 280ms ease 120ms; }
 .kolom h3 { font: 500 48px/1.16 var(--judul); letter-spacing: -.015em; text-wrap: balance; }
 .kolom p { margin-top: 22px; font-size: 34px; line-height: 1.42; color: var(--redup); }
-.tag { position: absolute; width: 190px; text-align: center; font: 700 34px/1.2 var(--tulis); opacity: 0; } .tag.ada { opacity: 1; transition: opacity 260ms ease 500ms; }
+@keyframes ada { from { opacity: 0; } }
 </style>

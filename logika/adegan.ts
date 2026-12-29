@@ -1,7 +1,7 @@
 import { onSlideEnter, onSlideLeave, useSlideContext } from '@slidev/client'
 import { computed, inject, provide, ref, type ComputedRef, type Ref } from 'vue'
 
-export interface Adegan { aktif: Ref<boolean>, k: ComputedRef<number>, cetak: boolean, diam: boolean }
+export interface Adegan { aktif: Ref<boolean>, k: ComputedRef<number>, cetak: boolean, diam: boolean, pratinjau: boolean }
 const KUNCI = 'adegan'
 export const kurangiGerak = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -17,7 +17,7 @@ export function buatAdegan(): Adegan {
     onSlideEnter(() => { aktif.value = true })
     onSlideLeave(() => { aktif.value = false })
   }
-  const a: Adegan = { aktif, k, cetak, diam: cetak || pratinjau || kurangiGerak() }
+  const a: Adegan = { aktif, k, cetak, pratinjau, diam: cetak || pratinjau || kurangiGerak() }
   provide(KUNCI, a)
   return a
 }
