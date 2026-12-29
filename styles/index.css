@@ -1,0 +1,24 @@
+@font-face { font-family: "Source Serif 4"; src: url("/huruf/source-serif-4.woff2") format("woff2"); font-weight: 200 900; font-display: block; }
+@font-face { font-family: "Source Serif 4"; src: url("/huruf/source-serif-4-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: block; }
+@font-face { font-family: Kalam; src: url("/huruf/kalam-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: Kalam; src: url("/huruf/kalam-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Radio Canada Big"; src: url("/huruf/radio-canada-big.woff2") format("woff2"); font-weight: 400 700; font-display: block; }
+
+:root { --kertas: #faf8f4; --putih: #fffefb; --tinta: #2b2620; --redup: #776d60; --garis: #cfc6b8; --biru: #2f49d1; --biru-tua: #1b2e8a; --kuning: #fcc039; --oker: #8a5b00; --hijau: #1b7a55; --hijau-tua: #12563b; --merah: #c93a26; --tulis: Kalam, cursive; --judul: "Source Serif 4", Georgia, serif; --isi: "Radio Canada Big", system-ui, sans-serif; }
+#slide-content, .slidev-page, .slidev-page { background: var(--kertas); }
+.slidev-page, .slidev-page { font-family: var(--isi); color: var(--tinta); padding: 0; }
+.slidev-page h1, .slidev-page h2, .slidev-page h3, .slidev-page p, .slidev-page ul, .slidev-page ol, .slidev-page li { margin: 0; padding: 0; opacity: 1; }
+.slidev-page ul, .slidev-page ol { list-style: none; }
+.slidev-page h1, .slidev-page h2 { font-family: var(--judul); font-weight: 500; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; color: var(--tinta); }
+.kanvas { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+
+/* Tiga versi goresan bergantian: garis tampak digambar tangan bingkai demi bingkai. */
+.didih { visibility: hidden; animation: didih 435ms steps(1) infinite; }
+.didih.v1 { animation-delay: -290ms; } .didih.v2 { animation-delay: -145ms; }
+@keyframes didih { 0% { visibility: visible; } 33.33% { visibility: hidden; } 100% { visibility: hidden; } }
+/* Cetak, pratinjau, dan gerak minim: langsung tampilkan keadaan akhir. */
+.lembar.diam *, .lembar.diam { animation: none !important; transition: none !important; } .lembar.diam .didih.v0 { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .didih { animation: none; } .didih.v0 { visibility: visible; } }
+
+.lembar-leave-active { transition: opacity 120ms ease; } .lembar-enter-active { transition: opacity 200ms ease 90ms; }
+.lembar-enter-from, .lembar-leave-to { opacity: 0; }
